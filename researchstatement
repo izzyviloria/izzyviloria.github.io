@@ -11,10 +11,10 @@
                 <a>Isabella Viloria Briceno</a>
             </div>
             <nav>
-                <a href = "index.html">About Me</a>
-                <a href = "resume.html">Resume</a>
+                <a href = "about">About Me</a>
+                <a href = "resume">Resume</a>
                 <a href = "https://www.linkedin.com/in/isabella-viloria-briceno-130381436">LinkedIn</a>
-                <a href = "contact.html">Contact</a>
+                <a href = "researchstatement">Contact</a>
             </nav>
         </header>
 
