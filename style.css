@@ -1,60 +1,24 @@
 /* Colors and fonts, reusable as var(--name) */
 :root {
-  --bg: #f2f4f8; 
-  --surface: #c0c5fe; 
-  --ink: #13294b; 
+  --bg: #f2f4f8;
+  --surface: #c0c5fe;
+  --ink: #13294b;
   --muted: #020337;
-  --line: #042f5a; 
-  --accent: #020337; 
+  --line: #042f5a;
+  --accent: #020337;
   --tint: #e4f0f9;
-  --serif: Georgia, serif; 
+  --serif: Georgia, serif;
   --sans: system-ui, sans-serif;
   color-scheme: light dark;
 }
-.profilepicture {
-  
-  width: 150px;
-  height: 150px;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  justify-content: center;
-}
-.title {
-    text-align: center;
-    font-family: "Georgia", serif;
-    color: rgb(38, 38, 95);
-}
-.resume {
-    display: block;
-    margin: auto;
-    align-items: center;
-    width: 95%;
-}
-.pdf-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #f0f0f0;
-}
-.pdf-container embed {
-        display: block;
-        width: 600px;   /* Set desired width */
-        height: 800px;  /* Set desired height */
-        border: 1px solid #ccc;
-    }
-
-/* Dark mode: swap only the colors */
-
 
 /* Base */
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--sans); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.7 var(--sans); }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { margin: 0 0 .5rem; font-family: var(--serif); }
-h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.1; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; }   /* was up to 3.9rem */
 p { margin: 0 0 1rem; max-width: 42rem; }
 .muted { color: var(--muted); }
 
@@ -62,6 +26,7 @@ p { margin: 0 0 1rem; max-width: 42rem; }
 header { background: var(--surface); border-bottom: 1px solid var(--line); }
 header, main, footer { padding-inline: max(1.5rem, calc((100% - 62rem) / 2)); }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1.1rem; }
+.header-logo { font: 600 1.25rem var(--serif); color: var(--ink); text-decoration: none; }
 nav { display: flex; gap: .25rem; }
 nav a { padding: .5rem .9rem; color: var(--muted); text-decoration: none; border-radius: .5rem; }
 nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: var(--tint); }
@@ -73,14 +38,13 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: .9
 /* Cards */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.3rem; }
 
-/* Two-column layouts (about page, resume sections, skills) */
+/* Two-column layouts (resume sections, skills) */
 .about  { display: grid; grid-template-columns: 1fr 17rem; gap: 3rem; }
 .row    { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem 2.5rem; padding: 2rem 0; border-top: 1px solid var(--line); }
 .skills { display: grid; grid-template-columns: 8.5rem 1fr; gap: .5rem 1.2rem; margin: 0; }
 .row > h2 { font-size: 1.15rem; color: var(--accent); }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
-
 
 /* Button */
 .btn { display: inline-block; padding: .8rem 1.4rem; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; border-radius: .5rem; }
@@ -92,28 +56,29 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: .9
 .profile-body { padding: 0 1.6rem 1.6rem; }
 .avatar { display: grid; place-items: center; width: 5rem; height: 5rem; margin-top: -2.5rem; background: var(--tint); border: 4px solid var(--surface); border-radius: 50%; font: 600 1.5rem var(--serif); }
 
-/* Phones: stack columns, spread nav links across the row */
-@media (max-width: 760px) {
-  .about, .row, .skills { grid-template-columns: 1fr; gap: .75rem; }
-  nav { width: 100%; }
-  nav a { flex: 1; text-align: center; }
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1a2d; --surface: #14233b; --ink: #e8eff7; --muted: #a3b3c8;
-    --line: #27395a; --accent: #7bafd4; --tint: #1b3250;
-  }
-}
-/* new css draft */
+/* Resume page */
+.resume { display: block; margin: auto; width: 95%; }
+.pdf-container { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+.pdf-container embed { display: block; width: 600px; height: 800px; border: 1px solid #ccc; }
+
+/* ---------- About page: intro ---------- */
+.intro { text-align: center; margin-bottom: 3rem; }
 
 .profile-picture {
   display: block;
   width: 300px;
   height: 300px;
-  margin: 0 auto 1.5rem;   /* auto left/right = centered */
-  object-fit: cover;       /* keeps the photo from stretching */
-
+  margin: 0 auto 1.5rem;
+  object-fit: cover;
+  border-radius: 50%;                       /* new: circular crop */
   border: 4px solid var(--surface);
+  box-shadow: 0 6px 20px rgba(19, 41, 75, .2);
+}
+
+.title {
+  text-align: center;
+  color: var(--ink);                        /* was hardcoded rgb, which broke dark mode */
+  margin-bottom: .25rem;
 }
 
 .subtitle {
@@ -123,14 +88,80 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: .9
 }
 
 .section-heading {
-  text-align: center;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 2.5rem;
+  padding-bottom: .5rem;
+  font-size: 1.6rem;
+  border-bottom: 2px solid var(--accent);
 }
 
-.about-card {
-  max-width: 46rem;
-  margin: 0 auto;
+/* ---------- About page: split layout ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;         /* text wider than the quote/image */
+  gap: 3.5rem;
+  align-items: start;
+  margin-bottom: 4rem;
 }
 
-.about-card p {
+.split-reverse { grid-template-columns: 1fr 1.4fr; }   /* image left, text right */
+.split-reverse .split-side { order: -1; }
+
+.split-text p { max-width: none; margin-bottom: 1.25rem; }
+
+/* Stays in view while the longer text column scrolls. Delete these 3 lines to turn that off. */
+.split-side { position: sticky; top: 2rem; margin: 0; }
+
+/* Quote */
+.pull-quote {
+  margin: 0;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 .75rem .75rem 0;
+}
+.pull-quote p {
   max-width: none;
+  margin: 0 0 1rem;
+  font: italic 1.4rem/1.5 var(--serif);
+}
+.pull-quote footer {
+  padding: 0;
+  border: 0;
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.pull-quote footer::before { content: "\2014\00a0"; }
+
+/* Image */
+.split-side img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+  box-shadow: 0 6px 20px rgba(19, 41, 75, .2);
+}
+.split-side figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+
+/* Phones: stack columns, spread nav links across the row */
+@media (max-width: 760px) {
+  .about, .row, .skills { grid-template-columns: 1fr; gap: .75rem; }
+  .split, .split-reverse { grid-template-columns: 1fr; gap: 2rem; }
+  .split-reverse .split-side { order: 0; }
+  .split-side { position: static; }
+  .profile-picture { width: 200px; height: 200px; }
+  nav { width: 100%; }
+  nav a { flex: 1; text-align: center; }
+}
+
+/* Dark mode: swap only the colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a2d; --surface: #14233b; --ink: #e8eff7; --muted: #a3b3c8;
+    --line: #27395a; --accent: #7bafd4; --tint: #1b3250;
+  }
 }
